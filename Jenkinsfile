@@ -9,7 +9,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/Bejaoui-Fedi/4IET-I1-bejaoui.git'
+                 git branch: 'main', url: 'https://github.com/Bejaoui-Fedi/4IET-I1-bejaoui.git'
+
             }
         }
 
