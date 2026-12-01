@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven-3.8'
+        maven 'M2_HOME'
         jdk 'JDK-17'
     }
 
