@@ -9,8 +9,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                 git branch: 'main', url: 'https://github.com/Bejaoui-Fedi/4IET-I1-bejaoui.git'
-
+                git branch: 'main',
+                    url: 'https://github.com/Bejaoui-Fedi/4IET-I1-bejaoui.git'
             }
         }
 
@@ -29,5 +29,19 @@ pipeline {
                 }
             }
         }
+
+        stage('Load Image into Minikube') {
+            steps {
+                sh 'sudo /usr/local/sbin/jenkins-load-backend-image'
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh 'kubectl rollout restart deployment/backend'
+                sh 'kubectl rollout status deployment/backend --timeout=120s'
+            }
+        }
     }
 }
+
