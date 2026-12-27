@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -18,6 +19,16 @@ pipeline {
             steps {
                 dir('backend') {
                     sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    dir('backend') {
+                        sh 'mvn sonar:sonar -Dsonar.projectKey=4IET-I1-bejaoui'
+                    }
                 }
             }
         }
